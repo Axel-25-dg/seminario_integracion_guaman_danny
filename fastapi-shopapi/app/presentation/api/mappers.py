@@ -1,0 +1,40 @@
+from app.application.use_cases.categories.dtos import CategoryView
+from app.domain.entities.product import Product
+from app.domain.entities.user import User
+from app.infrastructure.config import settings
+from app.presentation.api.schemas.categories import CategoryOut
+from app.presentation.api.schemas.products import ProductSummaryOut
+
+
+def build_media_url(relative_path: str | None) -> str | None:
+    if not relative_path:
+        return None
+    return f"{settings.MEDIA_URL}/{relative_path}"
+
+
+def category_view_to_out(view: CategoryView) -> CategoryOut:
+    category = view.category
+    return CategoryOut(
+        id=category.id,
+        name=category.name,
+        slug=category.slug,
+        description=category.description,
+        is_active=category.is_active,
+        total_products=view.total_products,
+        created_at=category.created_at,
+    )
+
+
+def product_to_summary_out(product: Product) -> ProductSummaryOut:
+    return ProductSummaryOut(
+        id=product.id,
+        name=product.name,
+        price=product.price,
+        stock=product.stock,
+        is_active=product.is_active,
+        image_url=build_media_url(product.image),
+    )
+
+
+def user_avatar_url(user: User) -> str | None:
+    return build_media_url(user.avatar)
