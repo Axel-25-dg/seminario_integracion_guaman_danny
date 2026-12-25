@@ -1,5 +1,7 @@
 ﻿# ShopAPI - FastAPI Edition
 
+Autor: Danny Guaman Pillajo
+
 API REST construida con FastAPI y SQLAlchemy siguiendo Clean Architecture.
 Conserva el contrato de ShopAPI para aplicaciones React Native, Flutter y Kotlin.
 
@@ -73,6 +75,7 @@ en [ARCHITECTURE.md](ARCHITECTURE.md).
 - `FASTAPI-SHOPAPI-15-EMAIL-NOTIFICATIONS`
 - `FASTAPI-SHOPAPI-16-CONTRACT-TEST`
 - `FASTAPI-SHOPAPI-17-DEPLOYMENT`
+- `FASTAPI-SHOPAPI-18-FINAL-DOCS`
 
 Tutorial de referencia:
 https://francisco-higuera.site/tutorials/shopapi-en-fastapi
