@@ -24,6 +24,17 @@ from app.application.use_cases.categories.list_categories import ListCategoriesU
 from app.application.use_cases.categories.list_category_products import ListCategoryProductsUseCase
 from app.application.use_cases.categories.replace_category import ReplaceCategoryUseCase
 from app.application.use_cases.categories.update_category import UpdateCategoryUseCase
+from app.application.use_cases.products.create_product import CreateProductUseCase
+from app.application.use_cases.products.delete_product import DeleteProductUseCase
+from app.application.use_cases.products.get_product import GetProductUseCase
+from app.application.use_cases.products.get_product_stats import GetProductStatsUseCase
+from app.application.use_cases.products.list_products import (
+    ListAvailableProductsUseCase,
+    ListProductsUseCase,
+)
+from app.application.use_cases.products.replace_product import ReplaceProductUseCase
+from app.application.use_cases.products.restock_product import RestockProductUseCase
+from app.application.use_cases.products.update_product import UpdateProductUseCase
 from app.domain.entities.user import User
 from app.domain.exceptions import PermissionDeniedError
 from app.domain.repositories.token_blacklist_repository import (
@@ -38,6 +49,7 @@ from app.domain.services.email_sender import EmailSender
 from app.domain.repositories.user_repository import UserRepository
 from app.domain.services.password_hasher import PasswordHasher
 from app.domain.services.token_service import TokenService
+from app.domain.services.image_storage import ImageStorage
 from app.infrastructure.db.database import get_db
 from app.infrastructure.persistence.user_repository_impl import (
     SqlAlchemyUserRepository,
@@ -62,6 +74,7 @@ from app.infrastructure.security.bcrypt_password_hasher import (
     BcryptPasswordHasher,
 )
 from app.infrastructure.security.jose_token_service import JoseTokenService
+from app.infrastructure.storage.local_image_storage import LocalImageStorage
 
 __all__ = ["get_db"]
 
@@ -70,6 +83,7 @@ _email_sender = ConsoleSmtpEmailSender()
 
 _password_hasher = BcryptPasswordHasher()
 _token_service = JoseTokenService()
+_image_storage = LocalImageStorage()
 
 
 def get_password_hasher() -> PasswordHasher:
@@ -78,6 +92,10 @@ def get_password_hasher() -> PasswordHasher:
 
 def get_token_service() -> TokenService:
     return _token_service
+
+
+def get_image_storage() -> ImageStorage:
+    return _image_storage
 
 
 def get_email_sender() -> EmailSender:
@@ -241,6 +259,63 @@ def get_list_category_products_use_case(
     products: ProductRepository = Depends(get_product_repository),
 ) -> ListCategoryProductsUseCase:
     return ListCategoryProductsUseCase(categories, products)
+
+
+def get_list_products_use_case(
+    products: ProductRepository = Depends(get_product_repository),
+) -> ListProductsUseCase:
+    return ListProductsUseCase(products)
+
+
+def get_list_available_products_use_case(
+    products: ProductRepository = Depends(get_product_repository),
+) -> ListAvailableProductsUseCase:
+    return ListAvailableProductsUseCase(products)
+
+
+def get_product_stats_use_case(
+    products: ProductRepository = Depends(get_product_repository),
+) -> GetProductStatsUseCase:
+    return GetProductStatsUseCase(products)
+
+
+def get_create_product_use_case(
+    products: ProductRepository = Depends(get_product_repository),
+    categories: CategoryRepository = Depends(get_category_repository),
+) -> CreateProductUseCase:
+    return CreateProductUseCase(products, categories)
+
+
+def get_get_product_use_case(
+    products: ProductRepository = Depends(get_product_repository),
+) -> GetProductUseCase:
+    return GetProductUseCase(products)
+
+
+def get_replace_product_use_case(
+    products: ProductRepository = Depends(get_product_repository),
+    categories: CategoryRepository = Depends(get_category_repository),
+) -> ReplaceProductUseCase:
+    return ReplaceProductUseCase(products, categories)
+
+
+def get_delete_product_use_case(
+    products: ProductRepository = Depends(get_product_repository),
+) -> DeleteProductUseCase:
+    return DeleteProductUseCase(products)
+
+
+def get_restock_product_use_case(
+    products: ProductRepository = Depends(get_product_repository),
+) -> RestockProductUseCase:
+    return RestockProductUseCase(products)
+
+
+def get_update_product_use_case(
+    products: ProductRepository = Depends(get_product_repository),
+    images: ImageStorage = Depends(get_image_storage),
+) -> UpdateProductUseCase:
+    return UpdateProductUseCase(products, images)
 
 
 def get_current_user(
