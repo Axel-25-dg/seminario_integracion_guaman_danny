@@ -60,10 +60,11 @@ def db_session() -> Generator[Session, None, None]:
 
 
 @pytest.fixture()
-def staff_client(client: TestClient, db_session: Session) -> TestClient:
+def staff_client(db_session: Session) -> TestClient:
     from app.infrastructure.db.models import UserModel
 
-    register = client.post(
+    admin = TestClient(app)
+    register = admin.post(
         "/api/auth/register/",
         json={
             "username": "admin",
@@ -79,7 +80,7 @@ def staff_client(client: TestClient, db_session: Session) -> TestClient:
     model.is_staff = True
     db_session.commit()
 
-    login = client.post(
+    login = admin.post(
         "/api/auth/login/",
         json={
             "username": "admin",
@@ -87,5 +88,5 @@ def staff_client(client: TestClient, db_session: Session) -> TestClient:
         },
     )
     access = login.json()["access"]
-    client.headers.update({"Authorization": f"Bearer {access}"})
-    return client
+    admin.headers.update({"Authorization": f"Bearer {access}"})
+    return admin
