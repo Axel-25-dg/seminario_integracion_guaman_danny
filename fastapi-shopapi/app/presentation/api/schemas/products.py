@@ -42,6 +42,19 @@ class ProductCreate(BaseModel):
     is_active: bool = True
     category_id: int
 
+    model_config = ConfigDict(
+        json_schema_extra={
+            "example": {
+                "name": "Teclado mecánico",
+                "description": "Teclado con iluminación RGB",
+                "price": "49.99",
+                "stock": 20,
+                "is_active": True,
+                "category_id": 1,
+            }
+        }
+    )
+
 
 class ProductUpdate(BaseModel):
     name: str | None = None

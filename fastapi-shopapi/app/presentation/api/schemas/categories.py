@@ -21,6 +21,17 @@ class CategoryCreate(BaseModel):
     description: str = ""
     is_active: bool = True
 
+    model_config = ConfigDict(
+        json_schema_extra={
+            "example": {
+                "name": "Electrónica",
+                "slug": "electronica",
+                "description": "Productos electrónicos",
+                "is_active": True,
+            }
+        }
+    )
+
 
 class CategoryUpdate(BaseModel):
     name: str | None = None
