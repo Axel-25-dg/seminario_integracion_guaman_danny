@@ -58,6 +58,12 @@ from app.application.use_cases.users.toggle_user_active import (
     ToggleUserActiveUseCase,
 )
 from app.application.use_cases.users.update_user import UpdateUserUseCase
+from app.application.use_cases.emails.build_notification_recipients import (
+    BuildNotificationRecipientsUseCase,
+)
+from app.application.use_cases.emails.dispatch_notification_emails import (
+    DispatchNotificationEmailsUseCase,
+)
 from app.domain.entities.user import User
 from app.domain.exceptions import PermissionDeniedError
 from app.domain.repositories.token_blacklist_repository import (
@@ -473,6 +479,18 @@ def get_user_stats_use_case(
     users: UserRepository = Depends(get_user_repository),
 ) -> GetUserStatsUseCase:
     return GetUserStatsUseCase(users)
+
+
+def get_build_notification_recipients_use_case(
+    users: UserRepository = Depends(get_user_repository),
+) -> BuildNotificationRecipientsUseCase:
+    return BuildNotificationRecipientsUseCase(users)
+
+
+def get_dispatch_notification_emails_use_case(
+    email_sender: EmailSender = Depends(get_email_sender),
+) -> DispatchNotificationEmailsUseCase:
+    return DispatchNotificationEmailsUseCase(email_sender)
 
 
 def get_current_user(
