@@ -25,17 +25,31 @@ async def lifespan(app: FastAPI):
     yield
 
 app = FastAPI(
-    title="ShopAPI (FastAPI edition)",
+    title="ShopAPI - Danny Guaman Pillajo",
     description=(
         "Reconstrucción contrato-compatible de ShopAPI, originalmente "
         "construida con Django + DRF. Consumida por apps React Native, "
         "Flutter y Kotlin sin modificaciones del lado del cliente. "
         "Implementada con Clean Architecture (Uncle Bob): domain → "
         "application → infrastructure/presentation, con la regla de "
-        "dependencia apuntando siempre hacia adentro."
+        "dependencia apuntando siempre hacia adentro. Proyecto desarrollado "
+        "por Danny Guaman Pillajo."
     ),
     version="1.0.0",
-    contact={"name": "Equipo ShopAPI", "email": "soporte@shopapi.dev"},
+    contact={
+        "name": "Danny Guaman Pillajo",
+        "email": "soporte@shopapi.dev",
+    },
+    openapi_tags=[
+        {"name": "health", "description": "Comprobación de estado del servicio."},
+        {"name": "debug", "description": "Herramientas de diagnóstico para desarrollo."},
+        {"name": "auth", "description": "Registro, autenticación y recuperación de contraseña."},
+        {"name": "categories", "description": "Administración y consulta de categorías."},
+        {"name": "products", "description": "Catálogo, inventario y subida de imágenes."},
+        {"name": "orders", "description": "Creación y administración de pedidos."},
+        {"name": "users", "description": "Perfil y administración de usuarios."},
+        {"name": "emails", "description": "Notificaciones por correo electrónico."},
+    ],
     lifespan=lifespan,
 )
 
@@ -48,6 +62,15 @@ app.add_middleware(
 )
 
 register_exception_handlers(app)
+
+
+@app.get("/", tags=["health"])
+def root() -> dict:
+    return {
+        "student_name": "Danny Guaman Pillajo",
+        "project_name": "ShopAPI",
+        "version": "1.0.0",
+    }
 
 app.include_router(health.router, prefix="/api")
 app.include_router(debug.router, prefix="/api")
