@@ -1,15 +1,17 @@
 # app/presentation/api/routers/debug.py
 from datetime import datetime, timezone
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 
+from app.domain.entities.user import User
+from app.presentation.api.dependencies import get_current_user
 from app.presentation.api.schemas.user import UserOut
 
 router = APIRouter(tags=["debug"])
 
 
 @router.get("/_debug/users-sample/", response_model=UserOut)
-def users_sample() -> UserOut:
+def users_sample(_usuario: User = Depends(get_current_user)) -> UserOut:
     return UserOut(
         id=999,
         username="usuario_demo",

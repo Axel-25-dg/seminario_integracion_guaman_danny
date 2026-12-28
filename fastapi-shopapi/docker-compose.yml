@@ -14,7 +14,7 @@ services:
     image: postgres:16-alpine
     environment:
       POSTGRES_USER: shopapi_user
-      POSTGRES_PASSWORD: contraseña_segura
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
       POSTGRES_DB: shopapi
     volumes:
       - shopapi_pgdata:/var/lib/postgresql/data

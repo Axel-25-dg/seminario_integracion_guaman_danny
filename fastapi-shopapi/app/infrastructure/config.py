@@ -1,11 +1,13 @@
 # app/infrastructure/config.py
 from pathlib import Path
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
     database_url: str = "sqlite:///./shopapi.db"
+    postgres_password: SecretStr | None = None
 
     secret_key: str
     algorithm: str = "HS256"

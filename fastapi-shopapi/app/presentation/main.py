@@ -17,7 +17,7 @@ from app.presentation.api.routers import (
 )
 
 app = FastAPI(
-    title="ShopAPI - Danny Guaman Pillajo",
+    title="ShopAPI - Danny Alexander Guamán Pillajo",
     description=(
         "Reconstrucción contrato-compatible de ShopAPI, originalmente "
         "construida con Django + DRF. Consumida por apps React Native, "
@@ -25,11 +25,11 @@ app = FastAPI(
         "Implementada con Clean Architecture (Uncle Bob): domain → "
         "application → infrastructure/presentation, con la regla de "
         "dependencia apuntando siempre hacia adentro. Proyecto desarrollado "
-        "por Danny Guaman Pillajo."
+        "por Danny Alexander Guamán Pillajo."
     ),
     version="1.0.0",
     contact={
-        "name": "Danny Guaman Pillajo",
+        "name": "Danny Alexander Guamán Pillajo",
         "email": "soporte@shopapi.dev",
     },
     openapi_tags=[
@@ -58,7 +58,7 @@ register_exception_handlers(app)
 @app.get("/", tags=["health"])
 def root() -> dict:
     return {
-        "student_name": "Danny Guaman Pillajo",
+        "student_name": "Danny Alexander Guamán Pillajo",
         "project_name": "ShopAPI",
         "version": "1.0.0",
     }
