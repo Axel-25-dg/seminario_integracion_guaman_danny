@@ -26,6 +26,7 @@ cp .env.example .env
 Configura al menos `DATABASE_URL` y `SECRET_KEY` en `.env`.
 
 ```bash
+uv run alembic upgrade head
 uv run uvicorn app.main:app --reload
 ```
 
@@ -43,21 +44,32 @@ uv run alembic check
 
 ## Pruebas
 
-```bash
-uv run pytest tests/test_contract.py -v
+En PowerShell, si `.env` apunta al servicio Docker `db`, usa SQLite en memoria
+para las pruebas locales:
+
+```powershell
+$env:DATABASE_URL = "sqlite://"
 uv run pytest tests/ -q
+Remove-Item Env:DATABASE_URL
 ```
 
 ## Docker
 
+En `.env`, `DATABASE_URL` debe usar `db` como host para que los contenedores
+API y PostgreSQL se comuniquen. Compose arranca los servicios y las migraciones
+se aplican con Alembic:
+
 ```bash
-docker compose up -d --build
-docker compose exec api uv run alembic upgrade head
+docker compose build api
+docker compose up -d db
+docker compose run --rm api uv run alembic upgrade head
+docker compose up -d api
 docker compose ps
-docker compose down
 ```
 
 El despliegue usa PostgreSQL 16 y el volumen `shopapi_pgdata`.
+Usa `docker compose down` para detener los servicios; evita `docker compose down -v`
+si quieres conservar los datos de PostgreSQL.
 
 ## Arquitectura
 
